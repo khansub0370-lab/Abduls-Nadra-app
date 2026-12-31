@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nadra Double Card</title>
+  <style>
+    body { font-family: sans-serif; padding: 16px; background: #f4f6f8; }
+    .card { background: #fff; border-radius: 12px; padding: 16px; }
+    img { max-width: 100%; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Nadra Double Card Manager</h2>
+    <img src="me.jpg" alt="Profile" />
+  </div>
+</body>
+</html>
