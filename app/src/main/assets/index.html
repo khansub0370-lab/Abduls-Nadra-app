@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نادرا ڈبل کارڈ منسوخی — حویلی لکھا</title>
+  <style>
+    :root {
+      --bg: #f4f6f5;
+      --card: #ffffff;
+      --primary: #0f5132;
+      --border: #cbd5e1;
+      --text: #111827;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px;
+      line-height: 1.9;
+    }
+    .app-shell { max-width: 900px; margin: 0 auto; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    h1 { margin: 0 0 4px; font-size: 20px; color: var(--primary); }
+    .sub { margin: 0 0 14px; font-size: 13px; color: #475569; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+    }
+    .section-title {
+      margin: 14px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 2px solid var(--primary);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: #0f172a; }
+    .btn-danger { background: #fee2e2; color: #991b1b; }
+
+    /* Document Preview */
+    .doc {
+      background: #fff;
+      color: #000;
+      border: 1px solid #000;
+      margin: 0 auto;
+      font-size: 14px;
+      line-height: 1.95;
+    }
+    .doc.a4 {
+      width: 100%;
+      max-width: 210mm;
+      min-height: 297mm;
+      padding: 18mm 18mm 16mm 18mm;
+    }
+    .doc.legal {
+      width: 100%;
+      max-width: 216mm;
+      min-height: 356mm;
+      padding: 3.5in 0.85in 1in 0.85in;
+    }
+    .doc-title { text-align: center; font-size: 20px; font-weight: 700; text-decoration: underline; margin-bottom: 14px; }
+    .doc-office { text-align: center; font-size: 14px; margin-bottom: 12px; font-weight: 700; }
+    .sig-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+    .sig-box { min-width: 150px; text-align: center; border-top: 1px solid #000; padding-top: 4px; font-size: 13px; }
+    .witness-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 26px; }
+    .hidden { display: none; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .panel, .actions, .no-print { display: none !important; }
+      .doc { border: 0; max-width: none; width: 100%; }
+      @page { size: var(--page-size, A4); margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="panel">
+      <h1>نادرا ڈبل کارڈ منسوخی منیجر</h1>
+      <p class="sub">نادرا آفس حویلی لکھا • مکمل آف لائن اردو ایپ</p>
+
+      <div class="grid">
+        <div>
+          <label>دستاویز کی قسم</label>
+          <select id="docType" onchange="renderDoc()">
+            <option value="application">درخواست (A4)</option>
+            <option value="affidavit">بیان حلفی (Legal)</option>
+          </select>
+        </div>
+        <div>
+          <label>دینے والا / حیثیت</label>
+          <select id="giverRole" onchange="renderDoc()">
+            <option value="خود">خود</option>
+            <option value="والد">والد</option>
+            <option value="والدہ">والدہ</option>
+          </select>
+        </div>
+        <div>
+          <label>تاریخ</label>
+          <input id="docDate" type="date" onchange="renderDoc()" />
+        </div>
+      </div>
+
+      <div class="section-title">درخواست دینے والا / مظہر کی معلومات</div>
+      <div class="grid">
+        <div><label>نام</label><input id="appName" oninput="saveAndRender()" /></div>
+        <div><label>والد یا شوہر کا نام</label><input id="appFatherOrHusband" oninput="saveAndRender()" /></div>
+        <div><label>شناختی کارڈ نمبر</label><input id="appCnic" placeholder="00000-0000000-0" oninput="saveAndRender()" /></div>
+        <div><label>موبائل نمبر</label><input id="appPhone" placeholder="03XX-XXXXXXX" oninput="saveAndRender()" /></div>
+        <div style="grid-column: 1 / -1;"><label>پتہ</label><input id="appAddress" oninput="saveAndRender()" /></div>
+      </div>
+
+      <div class="section-title">بحال رکھنے والا کارڈ</div>
+      <div class="grid">
+        <div><label>کارڈ نمبر</label><input id="keepNo" oninput="saveAndRender()" /></div>
+        <div><label>نام</label><input id="keepName" oninput="saveAndRender()" /></div>
+        <div><label>والد کا نام</label><input id="keepFather" oninput="saveAndRender()" /></div>
+        <div><label>تاریخِ پیدائش</label><input id="keepDob" type="date" oninput="saveAndRender()" /></div>
+      </div>
+
+      <div class="section-title">منسوخ ہونے والا کارڈ</div>
+      <div class="grid">
+        <div><label>کارڈ نمبر</label><input id="cancelNo" oninput="saveAndRender()" /></div>
+        <div><label>نام</label><input id="cancelName" oninput="saveAndRender()" /></div>
+        <div><label>والد کا نام</label><input id="cancelFather" oninput="saveAndRender()" /></div>
+        <div><label>تاریخِ پیدائش</label><input id="cancelDob" type="date" oninput="saveAndRender()" /></div>
+      </div>
+
+      <div class="section-title">وجہ (ایک چنیں)</div>
+      <div class="grid">
+        <div>
+          <label>وجہ منتخب کریں</label>
+          <select id="reasonSelect" onchange="toggleCustomReason()">
+            <option value="قانون سے ناواقفیت">قانون سے ناواقفیت</option>
+            <option value="کارڈ گم ہونے پر نیا اندراج">کارڈ گم ہونے پر نیا اندراج</option>
+            <option value="موبائل وین کا ریکارڈ چیک نہ کروانا">موبائل وین کا ریکارڈ چیک نہ کروانا</option>
+            <option value="ب فارم اور عمر کا فرق">ب فارم اور عمر کا فرق</option>
+            <option value="custom">کوئی اور وجہ (خود لکھیں)</option>
+          </select>
+        </div>
+        <div id="customReasonWrap" class="hidden">
+          <label>اپنی وجہ لکھیں</label>
+          <input id="customReason" oninput="saveAndRender()" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" onclick="printDoc()">پرنٹ / PDF نکالیں</button>
+        <button class="btn-secondary" onclick="saveData()">محفوظ کریں</button>
+        <button class="btn-danger" onclick="clearData()">فارم صاف کریں</button>
+      </div>
+    </div>
+
+    <div id="preview" class="doc a4"></div>
+  </div>
+
+  <script>
+    const fields = [
+      "docType","giverRole","docDate","appName","appFatherOrHusband","appCnic",
+      "appPhone","appAddress","keepNo","keepName","keepFather","keepDob",
+      "cancelNo","cancelName","cancelFather","cancelDob","reasonSelect","customReason"
+    ];
+
+    function val(id) { return (document.getElementById(id).value || "").trim(); }
+
+    function toggleCustomReason() {
+      const isCustom = val("reasonSelect") === "custom";
+      document.getElementById("customReasonWrap").classList.toggle("hidden", !isCustom);
+      saveAndRender();
+    }
+
+    function getReason() {
+      return val("reasonSelect") === "custom" ? (val("customReason") || "دی گئی وجہ") : val("reasonSelect");
+    }
+
+    function saveData() {
+      const data = {};
+      fields.forEach(k => data[k] = document.getElementById(k).value);
+      localStorage.setItem("nadra_double_card_v1", JSON.stringify(data));
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem("nadra_double_card_v1");
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        fields.forEach(k => { if (data[k] !== undefined) document.getElementById(k).value = data[k]; });
+      } catch (_) {}
+      if (!val("docDate")) {
+        document.getElementById("docDate").value = new Date().toISOString().slice(0, 10);
+      }
+      toggleCustomReason();
+    }
+
+    function clearData() {
+      localStorage.removeItem("nadra_double_card_v1");
+      fields.forEach(k => {
+        if (k === "docType") document.getElementById(k).value = "application";
+        else if (k === "giverRole") document.getElementById(k).value = "خود";
+        else if (k === "reasonSelect") document.getElementById(k).value = "قانون سے ناواقفیت";
+        else if (k === "docDate") document.getElementById(k).value = new Date().toISOString().slice(0, 10);
+        else document.getElementById(k).value = "";
+      });
+      toggleCustomReason();
+    }
+
+    function renderDoc() {
+      const type = val("docType");
+      const role = val("giverRole");
+      const date = val("docDate") || "__________";
+      const reason = getReason();
+      const preview = document.getElementById("preview");
+
+      const appName = val("appName") || "__________";
+      const appFH = val("appFatherOrHusband") || "__________";
+      const appCnic = val("appCnic") || "__________";
+      const appPhone = val("appPhone") || "__________";
+      const appAddr = val("appAddress") || "__________";
+
+      const keepNo = val("keepNo") || "__________";
+      const keepName = val("keepName") || "__________";
+      const keepFather = val("keepFather") || "__________";
+      const keepDob = val("keepDob") || "__________";
+
+      const cancelNo = val("cancelNo") || "__________";
+      const cancelName = val("cancelName") || "__________";
+      const cancelFather = val("cancelFather") || "__________";
+      const cancelDob = val("cancelDob") || "__________";
+
+      if (type === "application") {
+        preview.className = "doc a4";
+        document.documentElement.style.setProperty("--page-size", "A4");
+        preview.innerHTML = `
+          <div class="doc-office">نادرا آفس حویلی لکھا</div>
+          <div class="doc-title">درخواست برائے منسوخی ڈبل شناختی کارڈ</div>
+          <p><strong>بخدمت جناب:</strong> انچارج صاحب، نادرا آفس حویلی لکھا</p>
+          <p><strong>عنوان:</strong> ڈبل شناختی کارڈ کی منسوخی (${role} کی جانب سے)</p>
+          <p>
+            جناب عالی! گزارش ہے کہ درخواست گزار <strong>${appName}</strong> ولد/زوجہ <strong>${appFH}</strong>،
+            شناختی کارڈ نمبر <strong>${appCnic}</strong>، ساکن <strong>${appAddr}</strong>، موبائل نمبر <strong>${appPhone}</strong> ہے۔
+            میرے علم میں دو شناختی کارڈز کا اندراج ہے۔ بحال رکھنے والا کارڈ نمبر <strong>${keepNo}</strong>
+            (نام: <strong>${keepName}</strong>، ولدیت: <strong>${keepFather}</strong>، تاریخِ پیدائش: <strong>${keepDob}</strong>) ہے،
+            جبکہ منسوخ ہونے والا کارڈ نمبر <strong>${cancelNo}</strong>
+            (نام: <strong>${cancelName}</strong>، ولدیت: <strong>${cancelFather}</strong>، تاریخِ پیدائش: <strong>${cancelDob}</strong>) ہے۔
+          </p>
+          <p><strong>وجہ:</strong> ${reason}</p>
+          <p>
+            <strong>استدعا:</strong> مہربانی فرما کر مندرجہ بالا منسوخ ہونے والا کارڈ منسوخ فرمایا جائے اور بحال رکھنے والا کارڈ برقرار رکھا جائے۔ عین نوازش ہوگی۔
+          </p>
+          <p><strong>تاریخ:</strong> ${date}</p>
+          <div class="sig-row">
+            <div class="sig-box">دستخط درخواست گزار</div>
+            <div class="sig-box">نشانِ انگوٹھا</div>
+          </div>
+        `;
+      } else {
+        preview.className = "doc legal";
+        document.documentElement.style.setProperty("--page-size", "legal");
+        preview.innerHTML = `
+          <div class="doc-office">نادرا آفس حویلی لکھا</div>
+          <div class="doc-title">بیان حلفی</div>
+          <p>
+            میں مظہر <strong>${appName}</strong> ولد/زوجہ <strong>${appFH}</strong>، شناختی کارڈ نمبر <strong>${appCnic}</strong>،
+            موبائل نمبر <strong>${appPhone}</strong>، ساکن <strong>${appAddr}</strong> (بحیثیت: <strong>${role}</strong>)
+            حلفاً بیان کرتا/کرتی ہوں کہ میرے ریکارڈ میں دو شناختی کارڈز موجود ہیں۔
+            بحال رکھنے والا کارڈ نمبر <strong>${keepNo}</strong> (نام: <strong>${keepName}</strong>، ولدیت: <strong>${keepFather}</strong>، تاریخِ پیدائش: <strong>${keepDob}</strong>)
+            اور منسوخ ہونے والا کارڈ نمبر <strong>${cancelNo}</strong> (نام: <strong>${cancelName}</strong>، ولدیت: <strong>${cancelFather}</strong>، تاریخِ پیدائش: <strong>${cancelDob}</strong>) ہے۔
+          </p>
+          <p><strong>وجہ:</strong> ${reason}</p>
+          <p>
+            میں اس فعل پر دلی ندامت کا اظہار کرتا/کرتی ہوں اور آئندہ کے لیے محتاط رہنے کی یقین دہانی کراتا/کراتی ہوں۔
+          </p>
+          <p>
+            <strong>حلفیہ تصدیق:</strong> میں حلفاً تصدیق کرتا/کرتی ہوں کہ مندرجہ بالا بیان درست و صحیح ہے اور اس میں کوئی بات مخفی نہیں رکھی گئی۔ تاریخ: <strong>${date}</strong>۔
+          </p>
+          <div class="sig-row">
+            <div class="sig-box">دستخط مظہر</div>
+            <div class="sig-box">نشانِ انگوٹھا</div>
+          </div>
+          <div class="witness-grid">
+            <div class="sig-box">گواہ اول (نام، شناختی کارڈ، دستخط)</div>
+            <div class="sig-box">گواہ دوم (نام، شناختی کارڈ، دستخط)</div>
+          </div>
+        `;
+      }
+    }
+
+    function printDoc() {
+      renderDoc();
+      window.print();
+    }
+
+    function saveAndRender() {
+      saveData();
+      renderDoc();
+    }
+
+    loadData();
+    renderDoc();
+  </script>
+</body>
+</html>
