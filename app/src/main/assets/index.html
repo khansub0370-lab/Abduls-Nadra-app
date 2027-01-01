@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>By Mr Abdul Tawab — تیمور پرنٹرز</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark: #06402B;
+    --green-mid: #0B6E4F;
+    --green-light: #e6f2ed;
+    --gold: #D4AF37;
+    --gold-light: #f3dc8a;
+    --bg: #f2f6f4;
+    --card: #ffffff;
+    --text: #1b2a22;
+    --border: #c9dbd3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Nastaliq Urdu', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 2;
+    overflow-x: hidden;
+  }
+
+  /* ===== SPLASH SCREEN ===== */
+  #splash {
+    position: fixed; inset: 0; z-index: 9999;
+    background: linear-gradient(180deg, #6ab7f5 0%, #c8e6fb 42%, #e8f5e9 58%, #5aa448 78%, #1e5c26 100%);
+    display: flex; flex-direction: column; justify-content: space-between;
+    overflow: hidden; transition: opacity 0.6s ease, visibility 0.6s ease;
+  }
+  #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+  .cloud {
+    position: absolute; background: rgba(255,255,255,0.88);
+    border-radius: 50px; filter: blur(1px);
+  }
+  .c1 { width: 130px; height: 42px; top: 45px; right: 18px; }
+  .c2 { width: 170px; height: 50px; top: 85px; left: -20px; opacity: 0.78; }
+  .splash-body {
+    position: relative; flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: flex-start; padding-top: 12vh;
+  }
+  .splash-welcome {
+    font-family: 'Poppins', sans-serif; font-size: 3rem; font-weight: 800;
+    color: #fff; text-shadow: 0 3px 12px rgba(212,175,55,0.9), 0 0 2px #b88b12;
+    letter-spacing: 1px; z-index: 3; margin-bottom: 10px;
+  }
+  .splash-row {
+    position: relative; width: 100%; flex: 1; display: flex;
+    align-items: flex-end; justify-content: space-between; padding: 0 12px 0 0;
+  }
+  .splash-photo {
+    width: 58%; max-width: 280px; height: 72vh; max-height: 460px;
+    object-fit: cover; object-position: top center; z-index: 2;
+    filter: drop-shadow(0 8px 18px rgba(0,0,0,0.35));
+    border-top-right-radius: 28px;
+  }
+  .splash-text {
+    width: 44%; text-align: right; z-index: 3; padding: 0 8px 90px 4px;
+    align-self: center;
+  }
+  .splash-by {
+    font-family: 'Poppins', sans-serif; font-size: 1.05rem; font-weight: 700;
+    color: #fff; background: rgba(6,64,43,0.75); padding: 4px 10px;
+    border-radius: 10px; border: 1px solid var(--gold); display: inline-block;
+    line-height: 1.3; margin-bottom: 10px;
+  }
+  .splash-shop {
+    font-size: 1.05rem; font-weight: 700; color: #053322; line-height: 1.9;
+  }
+  .splash-sub {
+    font-size: 0.9rem; color: #0b4a33; line-height: 1.8;
+  }
+  .splash-phone {
+    font-family: 'Poppins', sans-serif; font-size: 0.85rem; font-weight: 700;
+    color: #06402B; background: rgba(255,255,255,0.85);
+    padding: 3px 8px; border-radius: 8px; display: inline-block; margin-top: 6px;
+    direction: ltr;
+  }
+  .splash-loader {
+    position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
+    width: 72%; z-index: 4; text-align: center;
+  }
+  .bar-bg {
+    height: 8px; background: rgba(255,255,255,0.35); border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.6); overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), #fff4b8);
+    border-radius: 10px; animation: loadBar 2.8s ease forwards;
+  }
+  .splash-loader span { color: #fff; font-size: 0.8rem; display: block; margin-top: 4px; }
+  @keyframes loadBar { to { width: 100%; } }
+
+  /* ===== HEADER ===== */
+  header {
+    background: linear-gradient(135deg, var(--green-dark) 0%, #09583c 100%);
+    color: #fff; padding: 14px 16px; display: flex; align-items: center;
+    justify-content: space-between; border-bottom: 3px solid var(--gold);
+  }
+  .hdr-info { flex: 1; padding-left: 10px; }
+  .hdr-by {
+    font-family: 'Poppins', sans-serif; font-size: 1.25rem; font-weight: 800;
+    color: var(--gold-light); line-height: 1.2;
+  }
+  .hdr-shop { font-size: 0.82rem; color: #e2f1ea; line-height: 1.7; }
+  .hdr-sub { font-size: 0.78rem; color: #bfe0d0; line-height: 1.6; }
+  .hdr-phone {
+    font-family: 'Poppins', sans-serif; font-size: 0.82rem; font-weight: 700;
+    color: var(--gold-light); direction: ltr; display: inline-block; margin-top: 2px;
+  }
+  .hdr-img {
+    width: 78px; height: 92px; object-fit: cover; object-position: top;
+    border-radius: 14px; border: 2px solid var(--gold);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  }
+
+  /* ===== NAV TABS ===== */
+  .tabs {
+    display: flex; gap: 6px; padding: 10px 10px 6px;
+    background: var(--green-light); overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+  }
+  .tab-btn {
+    flex: 1; min-width: max-content; border: none; background: #fff;
+    color: var(--green-dark); padding: 8px 12px; border-radius: 20px;
+    font-family: inherit; font-size: 0.82rem; font-weight: 600;
+    cursor: pointer; border: 1px solid var(--border);
+  }
+  .tab-btn.active {
+    background: var(--green-dark); color: var(--gold-light); border-color: var(--gold);
+  }
+
+  /* ===== MAIN CONTAINER ===== */
+  .container { padding: 12px; padding-bottom: 84px; max-width: 720px; margin: auto; }
+  .section { display: none; background: var(--card); border-radius: 14px; padding: 14px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  .section.active { display: block; }
+  h2 { font-size: 1.05rem; color: var(--green-dark); border-bottom: 2px solid var(--green-light); padding-bottom: 6px; margin-bottom: 10px; }
+
+  .sub-toggle { display: flex; gap: 8px; margin-bottom: 12px; }
+  .sub-toggle button {
+    flex: 1; padding: 7px; border-radius: 20px; border: 1px solid var(--green-mid);
+    background: #fff; color: var(--green-dark); font-family: inherit; font-size: 0.82rem; cursor: pointer;
+  }
+  .sub-toggle button.active { background: var(--green-mid); color: #fff; font-weight: 700; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  label { display: block; font-size: 0.78rem; color: #355043; margin-top: 6px; }
+  input, select, textarea {
+    width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+    font-family: inherit; font-size: 0.86rem; background: #fbfdfc; color: #111;
+  }
+  textarea { min-height: 95px; resize: vertical; line-height: 1.9; }
+
+  .child-box {
+    background: #f4f9f6; border: 1px dashed var(--green-mid); border-radius: 10px;
+    padding: 8px 10px; margin-top: 8px; position: relative;
+  }
+  .child-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--green-dark); font-weight: 700; }
+  .btn-remove { background: #c0392b; color: #fff; border: none; border-radius: 6px; padding: 2px 8px; font-size: 0.75rem; cursor: pointer; }
+  .btn-add {
+    width: 100%; margin-top: 8px; padding: 8px; background: var(--green-light);
+    color: var(--green-dark); border: 1px dashed var(--green-mid); border-radius: 8px;
+    font-family: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+  }
+
+  /* ===== BOTTOM ACTION BAR ===== */
+  .action-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+    border-top: 2px solid var(--gold); padding: 8px 10px;
+    display: flex; gap: 8px; justify-content: center; z-index: 100;
+  }
+  .action-bar button {
+    flex: 1; max-width: 180px; padding: 10px 8px; border-radius: 10px;
+    border: none; font-family: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+  }
+  .btn-print { background: #fff; color: var(--green-dark); border: 1.5px solid var(--green-dark) !important; }
+  .btn-share { background: var(--green-dark); color: var(--gold-light); border: 1.5px solid var(--gold) !important; }
+  .btn-save { background: var(--green-mid); color: #fff; }
+
+  .rec-item {
+    border: 1px solid var(--border); border-radius: 10px; padding: 10px;
+    margin-bottom: 8px; background: #fbfdfc;
+  }
+  .rec-item small { color: #555; display: block; }
+  .rec-actions { display: flex; gap: 6px; margin-top: 6px; }
+  .rec-actions button {
+    padding: 4px 10px; border-radius: 6px; border: none; font-family: inherit;
+    font-size: 0.78rem; cursor: pointer;
+  }
+
+  footer {
+    text-align: center; font-size: 0.78rem; color: #5a6f64;
+    padding: 12px 0 8px;
+  }
+
+  /* ===== PRINT AREA ===== */
+  #printArea { display: none; }
+  @media print {
+    body * { visibility: hidden; }
+    #splash, header, .tabs, .container, .action-bar, footer { display: none !important; }
+    #printArea, #printArea * { visibility: visible; }
+    #printArea {
+      display: block !important; position: absolute; inset: 0;
+      padding: 28px 34px; font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 13pt; line-height: 2.3; color: #000; background: #fff;
+    }
+    .p-title { text-align: center; font-size: 17pt; font-weight: 700; text-decoration: underline; margin-bottom: 18px; }
+    .p-to { font-weight: 700; margin-bottom: 12px; }
+    .p-subj { font-weight: 700; margin: 12px 0; }
+    .p-body { text-align: justify; white-space: pre-wrap; margin: 16px 0; }
+    .p-sig { margin-top: 48px; display: flex; justify-content: space-between; font-weight: 700; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SPLASH SCREEN -->
+<div id="splash">
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="splash-body">
+    <div class="splash-welcome">Welcome</div>
+    <div class="splash-row">
+      <img src="me.png" alt="Abdul Tawab" class="splash-photo">
+      <div class="splash-text">
+        <div class="splash-by">By Mr Abdul Tawab</div>
+        <div class="splash-shop">تیمور پرنٹرز — حویلی لکھا</div>
+        <div class="splash-sub">ہر قسم کی درخواست کے لیے</div>
+        <div class="splash-phone">0370-6403955</div>
+      </div>
+    </div>
+  </div>
+  <div class="splash-loader">
+    <div class="bar-bg"><div class="bar-fill"></div></div>
+    <span>لوڈنگ ہو رہی ہے...</span>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="hdr-info">
+    <div class="hdr-by">By Mr Abdul Tawab</div>
+    <div class="hdr-shop">تیمور پرنٹرز — حویلی لکھا</div>
+    <div class="hdr-sub">ہر قسم کی درخواست کے لیے</div>
+    <div class="hdr-phone">رابطہ: 0370-6403955</div>
+  </div>
+  <img src="me.png" alt="Profile" class="hdr-img">
+</header>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="openTab('double', this)">ڈبل کارڈ منسوخی</button>
+  <button class="tab-btn" onclick="openTab('simple', this)">سادہ درخواست</button>
+  <button class="tab-btn" onclick="openTab('birth', this)">برتھ اندراج</button>
+  <button class="tab-btn" onclick="openTab('records', this)">محفوظ ریکارڈ</button>
+</div>
+
+<div class="container">
+
+  <!-- 1. DOUBLE CARD -->
+  <div id="double" class="section active">
+    <h2>ڈبل کارڈ منسوخی درخواست</h2>
+    <label>بخدمت جناب (آفس / ادارہ)</label>
+    <input id="d_to" value="جناب انچارج صاحب نادرا آفس حویلی لکھا">
+    <div class="grid2">
+      <div><label>نام درخواست گزار</label><input id="d_name" placeholder="مثلاً محمد علی"></div>
+      <div><label>ولدیت / شوہر کا نام</label><input id="d_father" placeholder="والد کا نام"></div>
+      <div><label>درست کارڈ نمبر</label><input id="d_c1" placeholder="35301-0000000-1"></div>
+      <div><label>منسوخ ہونے والا کارڈ نمبر</label><input id="d_c2" placeholder="35301-0000000-2"></div>
+      <div><label>موبائل نمبر</label><input id="d_phone" placeholder="0300-0000000"></div>
+      <div><label>تاریخ</label><input id="d_date" type="date"></div>
+    </div>
+    <label>مکمل پتہ</label>
+    <input id="d_addr" placeholder="محلہ / چک، حویلی لکھا">
+  </div>
+
+  <!-- 2. SIMPLE APPLICATION -->
+  <div id="simple" class="section">
+    <h2>سادہ درخواست فارم</h2>
+    <label>بخدمت جناب (آفس / ادارے کا نام)</label>
+    <input id="s_to" placeholder="مثلاً جناب اسسٹنٹ کمشنر صاحب دیپالپور">
+    <label>درخواست کا عنوان / مضمون</label>
+    <input id="s_subj" placeholder="درخواست برائے ...">
+    <div class="grid2">
+      <div><label>نام درخواست گزار</label><input id="s_name"></div>
+      <div><label>ولدیت / شوہر کا نام</label><input id="s_father"></div>
+      <div><label>شناختی کارڈ نمبر</label><input id="s_cnic" placeholder="35301-0000000-1"></div>
+      <div><label>موبائل نمبر</label><input id="s_phone" placeholder="0300-0000000"></div>
+    </div>
+    <label>مکمل پتہ</label>
+    <input id="s_addr">
+    <label>درخواست کا متن / وجہ</label>
+    <textarea id="s_body" placeholder="مؤدبانہ گزارش ہے کہ ..."></textarea>
+    <label>تاریخ</label>
+    <input id="s_date" type="date">
+  </div>
+
+  <!-- 3. BIRTH REGISTRATION -->
+  <div id="birth" class="section">
+    <h2>برتھ اندراج (پیدائش سرٹیفکیٹ)</h2>
+    <div class="sub-toggle">
+      <button id="btAppBtn" class="active" onclick="setBirthType('application')">درخواست برائے پیدائش</button>
+      <button id="btAffBtn" onclick="setBirthType('affidavit')">بیان حلفی برائے پیدائش</button>
+    </div>
+    <label>بخدمت جناب (دفتر / یونین کونسل)</label>
+    <input id="b_to" value="جناب سیکرٹری یونین کونسل، حویلی لکھا">
+    <div class="grid2">
+      <div><label>والد کا نام</label><input id="b_father" oninput="updateBirthPreview()"></div>
+      <div><label>دادا کا نام</label><input id="b_gfather" oninput="updateBirthPreview()"></div>
+      <div><label>والدہ کا نام</label><input id="b_mother" oninput="updateBirthPreview()"></div>
+      <div><label>والد کا شناختی کارڈ نمبر</label><input id="b_cnic" placeholder="35301-0000000-1"></div>
+      <div><label>موبائل نمبر</label><input id="b_phone" placeholder="0300-0000000"></div>
+      <div><label>تاریخ</label><input id="b_date" type="date"></div>
+    </div>
+    <label>مکمل پتہ</label>
+    <input id="b_addr" oninput="updateBirthPreview()" placeholder="محلہ / چک، حویلی لکھا">
+
+    <label style="font-weight:700; color:var(--green-dark); margin-top:10px;">بچوں کی تفصیلات</label>
+    <div id="childrenList"></div>
+    <button class="btn-add" onclick="addChild()">+ مزید بچہ شامل کریں</button>
+
+    <label style="margin-top:10px;">خودکار تیار شدہ متن (آپ اس میں تبدیلی بھی کر سکتے ہیں)</label>
+    <textarea id="b_body"></textarea>
+  </div>
+
+  <!-- 4. SAVED RECORDS -->
+  <div id="records" class="section">
+    <h2>محفوظ ریکارڈ</h2>
+    <div id="recList"></div>
+  </div>
+
+  <footer>تیمور پرنٹرز — حویلی لکھا • By Mr Abdul Tawab</footer>
+</div>
+
+<!-- BOTTOM ACTIONS -->
+<div class="action-bar">
+  <button class="btn-print" onclick="printCurrent()">پرنٹ کریں</button>
+  <button class="btn-share" onclick="shareCurrent()">پی ڈی ایف / شیئر</button>
+  <button class="btn-save" onclick="saveCurrent()">محفوظ کریں</button>
+</div>
+
+<!-- HIDDEN PRINT TEMPLATE -->
+<div id="printArea"></div>
+
+<script>
+  let currentTab = 'double';
+  let birthType = 'application';
+  let children = [{ name: '', dob: '', gender: 'لڑکا' }];
+
+  setTimeout(() => document.getElementById('splash').classList.add('hide'), 3000);
+
+  const today = new Date().toISOString().split('T')[0];
+  ['d_date','s_date','b_date'].forEach(id => document.getElementById(id).value = today);
+
+  function openTab(id, btn) {
+    currentTab = id;
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (id === 'records') renderRecords();
+  }
+
+  function renderChildren() {
+    const wrap = document.getElementById('childrenList');
+    wrap.innerHTML = '';
+    children.forEach((c, i) => {
+      const div = document.createElement('div');
+      div.className = 'child-box';
+      div.innerHTML = `
+        <div class="child-head">
+          <span>بچہ نمبر ${i+1}</span>
+          ${children.length > 1 ? `<button class="btn-remove" onclick="removeChild(${i})">حذف</button>` : ''}
+        </div>
+        <div class="grid2">
+          <div><label>بچے کا نام</label><input value="${c.name}" oninput="children[${i}].name=this.value;updateBirthPreview()"></div>
+          <div><label>تاریخ پیدائش</label><input type="date" value="${c.dob}" oninput="children[${i}].dob=this.value;updateBirthPreview()"></div>
+        </div>
+        <label>جنس</label>
+        <select onchange="children[${i}].gender=this.value;updateBirthPreview()">
+          <option ${c.gender==='لڑکا'?'selected':''}>لڑکا</option>
+          <option ${c.gender==='لڑکی'?'selected':''}>لڑکی</option>
+        </select>
+      `;
+      wrap.appendChild(div);
+    });
+    updateBirthPreview();
+  }
+  function addChild() { children.push({ name: '', dob: '', gender: 'لڑکا' }); renderChildren(); }
+  function removeChild(i) { children.splice(i, 1); renderChildren(); }
+
+  function setBirthType(type) {
+    birthType = type;
+    document.getElementById('btAppBtn').classList.toggle('active', type==='application');
+    document.getElementById('btAffBtn').classList.toggle('active', type==='affidavit');
+    updateBirthPreview();
+  }
+
+  function updateBirthPreview() {
+    const f = document.getElementById('b_father').value || '________';
+    const gf = document.getElementById('b_gfather').value || '________';
+    const m = document.getElementById('b_mother').value || '________';
+    const addr = document.getElementById('b_addr').value || 'حویلی لکھا';
+    const list = children.map((c,i) => `${i+1}. ${c.name || '________'} (تاریخ پیدائش: ${c.dob || '________'}، ${c.gender})`).join('\n');
+
+    if (birthType === 'application') {
+      document.getElementById('b_body').value =
+        `گزارش ہے کہ سائل ${f} ولد ${gf} (والدہ: ${m}) ساکن ${addr} کا شادی شدہ شہری ہوں۔ میرے ہاں مندرجہ ذیل بچے پیدا ہوئے:\n${list}\n\nگھریلو مصروفیات اور لاعلمی کے باعث ہم اپنے ان بچوں کا بروقت اندراج نہیں کروا سکے۔ اب تعلیم اور دفتری ضروریات کے لیے برتھ سرٹیفکیٹ اشد ضروری ہے۔ مہربانی فرما کر ان بچوں کے پیدائشی کوائف ریکارڈ میں اندراج کر کے سرٹیفکیٹ جاری فرمائے جائیں۔`;
+    } else {
+      document.getElementById('b_body').value =
+        `منکہ ${f} ولد ${gf} ساکن ${addr} بقائمی ہوش و حواس حلفاً بیان کرتا ہوں کہ میری زوجہ کا نام ${m} ہے اور ہمارے ہاں مندرجہ ذیل بچے پیدا ہوئے:\n${list}\n\nگھریلو مصروفیات اور لاعلمی کے باعث ہم اپنے ان بچوں کا بروقت اندراج نہیں کروا سکے۔ اب ہم ان کا اندراج کروانا چاہتے ہیں۔ میرا یہ بیان بالکل درست ہے اور اس میں کوئی امر پوشیدہ نہ رکھا گیا ہے۔`;
+    }
+  }
+  renderChildren();
+
+  function buildDocumentHTML() {
+    if (currentTab === 'double') {
+      const to = document.getElementById('d_to').value;
+      const name = document.getElementById('d_name').value;
+      const father = document.getElementById('d_father').value;
+      const c1 = document.getElementById('d_c1').value;
+      const c2 = document.getElementById('d_c2').value;
+      const phone = document.getElementById('d_phone').value;
+      const addr = document.getElementById('d_addr').value;
+      const date = document.getElementById('d_date').value;
+      return `
+        <div class="p-to">بخدمت جناب: ${to}</div>
+        <div class="p-subj">عنوان: درخواست برائے منسوخی ڈبل شناختی کارڈ</div>
+        <div class="p-body">جنابِ عالی! مؤدبانہ گزارش ہے کہ سائل ${name} ولد ${father} ساکن ${addr} کے نام پر غلطی سے دو شناختی کارڈ جاری ہو چکے ہیں، جن کے نمبر ${c1} اور ${c2} ہیں۔ مہربانی فرما کر کارڈ نمبر ${c2} منسوخ کر کے کارڈ نمبر ${c1} بحال رکھا جائے۔ عین نوازش ہوگی۔</div>
+        <div class="p-sig"><div>العرض: ${name}<br>موبائل: ${phone}</div><div>تاریخ: ${date}<br>دستخط / انگوٹھا: _________</div></div>`;
+    }
+    if (currentTab === 'simple') {
+      return `
+        <div class="p-to">بخدمت جناب: ${document.getElementById('s_to').value}</div>
+        <div class="p-subj">عنوان: ${document.getElementById('s_subj').value}</div>
+        <div class="p-body">${document.getElementById('s_body').value}</div>
+        <div class="p-sig">
+          <div>العرض: ${document.getElementById('s_name').value} ولد ${document.getElementById('s_father').value}<br>CNIC: ${document.getElementById('s_cnic').value}<br>موبائل: ${document.getElementById('s_phone').value}<br>پتہ: ${document.getElementById('s_addr').value}</div>
+          <div>تاریخ: ${document.getElementById('s_date').value}<br>دستخط / انگوٹھا: _________</div>
+        </div>`;
+    }
+    if (currentTab === 'birth') {
+      const title = birthType === 'application' ? 'درخواست برائے برتھ اندراج' : 'بیان حلفی برائے برتھ اندراج';
+      return `
+        <div class="p-title">${title}</div>
+        ${birthType === 'application' ? `<div class="p-to">بخدمت جناب: ${document.getElementById('b_to').value}</div>` : ''}
+        <div class="p-body">${document.getElementById('b_body').value}</div>
+        <div class="p-sig">
+          <div>${birthType === 'application' ? 'العرض' : 'المعلن'}: ${document.getElementById('b_father').value}<br>CNIC: ${document.getElementById('b_cnic').value}<br>موبائل: ${document.getElementById('b_phone').value}</div>
+          <div>تاریخ: ${document.getElementById('b_date').value}<br>دستخط / انگوٹھا: _________</div>
+        </div>`;
+    }
+    return '';
+  }
+
+  function printCurrent() {
+    if (currentTab === 'records') return;
+    document.getElementById('printArea').innerHTML = buildDocumentHTML();
+    if (window.AndroidBridge && window.AndroidBridge.printPage) {
+      window.AndroidBridge.printPage();
+    } else {
+      window.print();
+    }
+  }
+
+  function shareCurrent() {
+    if (currentTab === 'records') return;
+    const text = buildDocumentHTML().replace(/<[^>]+>/g, '\n').replace(/\n+/g, '\n').trim();
+    if (window.AndroidBridge && window.AndroidBridge.shareText) {
+      window.AndroidBridge.shareText(text);
+    } else if (navigator.share) {
+      navigator.share({ title: 'تیمور پرنٹرز دستاویز', text });
+    } else {
+      alert('پرنٹ ڈائیلاگ میں Save as PDF منتخب کر کے شیئر یا گوگل ڈرائیو میں محفوظ کریں۔');
+      printCurrent();
+    }
+  }
+
+  function saveCurrent() {
+    if (currentTab === 'records') return;
+    const list = JSON.parse(localStorage.getItem('tp_records') || '[]');
+    const title = currentTab === 'double' ? `ڈبل کارڈ - ${document.getElementById('d_name').value}`
+                : currentTab === 'simple' ? `درخواست - ${document.getElementById('s_name').value}`
+                : `برتھ اندراج - ${document.getElementById('b_father').value}`;
+    list.unshift({ title, date: new Date().toLocaleDateString('ur-PK'), html: buildDocumentHTML() });
+    localStorage.setItem('tp_records', JSON.stringify(list));
+    alert('ریکارڈ کامیابی سے محفوظ ہو گیا!');
+  }
+
+  function renderRecords() {
+    const list = JSON.parse(localStorage.getItem('tp_records') || '[]');
+    const el = document.getElementById('recList');
+    if (!list.length) { el.innerHTML = '<p>ابھی کوئی ریکارڈ محفوظ نہیں ہے۔</p>'; return; }
+    el.innerHTML = list.map((r, i) => `
+      <div class="rec-item">
+        <strong>${r.title}</strong>
+        <small>${r.date}</small>
+        <div class="rec-actions">
+          <button style="background:#06402B;color:#fff" onclick="printSaved(${i})">پرنٹ</button>
+          <button style="background:#c0392b;color:#fff" onclick="delSaved(${i})">حذف</button>
+        </div>
+      </div>`).join('');
+  }
+  function printSaved(i) {
+    const list = JSON.parse(localStorage.getItem('tp_records') || '[]');
+    document.getElementById('printArea').innerHTML = list[i].html;
+    if (window.AndroidBridge && window.AndroidBridge.printPage) window.AndroidBridge.printPage();
+    else window.print();
+  }
+  function delSaved(i) {
+    const list = JSON.parse(localStorage.getItem('tp_records') || '[]');
+    list.splice(i, 1);
+    localStorage.setItem('tp_records', JSON.stringify(list));
+    renderRecords();
+  }
+</script>
+</body>
+</html>
